@@ -5,12 +5,12 @@
   "description": "Check a browser game against CrazyGames, Poki and Playgama review, with the fixes in plain words.",
   "websiteUrl": "https://freeplays.site/create/agents",
   "repository": { "url": "https://github.com/JoseMarquezAlberti/freeplay-launch-mcp", "source": "github" },
-  "version": "0.1.0",
+  "version": "0.1.1",
   "packages": [
     {
       "registryType": "npm",
       "identifier": "freeplay-launch-mcp",
-      "version": "0.1.0",
+      "version": "0.1.1",
       "transport": { "type": "stdio" },
       "environmentVariables": [
         { "name": "FREEPLAY_TOKEN", "description": "Your Freeplay Launch token from freeplays.site/me/launch", "isRequired": true, "isSecret": true }

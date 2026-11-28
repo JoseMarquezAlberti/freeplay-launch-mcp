@@ -1,6 +1,6 @@
 {
   "name": "freeplay-launch-mcp",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Check your browser game before CrazyGames, Poki and Playgama review it: Freeplay Launch from your AI coding agent (MCP server).",
   "mcpName": "io.github.JoseMarquezAlberti/freeplay-launch",
   "type": "module",
