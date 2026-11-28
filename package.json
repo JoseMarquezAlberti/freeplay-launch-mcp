@@ -1,0 +1,29 @@
+{
+  "name": "freeplay-launch-mcp",
+  "version": "0.1.0",
+  "description": "Check your browser game before CrazyGames, Poki and Playgama review it: Freeplay Launch from your AI coding agent (MCP server).",
+  "mcpName": "io.github.JoseMarquezAlberti/freeplay-launch",
+  "type": "module",
+  "bin": { "freeplay-launch-mcp": "dist/index.js" },
+  "files": ["dist", "README.md", "LICENSE"],
+  "engines": { "node": ">=18" },
+  "scripts": {
+    "typecheck": "tsc --noEmit",
+    "build": "node build.mjs",
+    "prepublishOnly": "npm run typecheck && npm run build"
+  },
+  "keywords": ["mcp", "mcp-server", "model-context-protocol", "html5-games", "browser-games", "crazygames", "poki", "playgama", "game-qa", "claude-code", "cursor"],
+  "homepage": "https://freeplays.site/create/agents",
+  "repository": { "type": "git", "url": "git+https://github.com/JoseMarquezAlberti/freeplay-launch-mcp.git" },
+  "bugs": { "email": "hello@freeplays.site" },
+  "author": "Freeplay <hello@freeplays.site>",
+  "license": "MIT",
+  "devDependencies": {
+    "@modelcontextprotocol/sdk": "^1.32.2",
+    "@types/node": "^22.10.0",
+    "esbuild": "^0.28.2",
+    "fflate": "^0.8.3",
+    "typescript": "^5.9.3",
+    "zod": "^4.6.7"
+  }
+}
