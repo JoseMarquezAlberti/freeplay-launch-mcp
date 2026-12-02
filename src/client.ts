@@ -5,7 +5,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { zipSync, type Zippable } from 'fflate';
 
-export const VERSION = '0.1.0';
+export const VERSION = '0.1.2';
 export const BUILD_MAX = 60 * 1024 * 1024;          // the site's upload limit
 const RAW_MAX = 400 * 1024 * 1024;                 // a folder bigger than this is not a web build: refused before reading it all
 const FILES_MAX = 5000;

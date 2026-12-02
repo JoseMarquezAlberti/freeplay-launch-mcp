@@ -43,7 +43,7 @@ server.registerTool('get_report', {
   title: 'Read a report',
   description: 'Read one Freeplay Launch report by id: the verdict per portal, the problems to fix (every one for a full report, the top 3 for a free check) and the link; or where the check stands if it is still running.',
   inputSchema: { report_id: z.string().max(40).describe('The report id (from check_game or list_reports)'), max_problems: z.number().int().min(1).max(50).optional().describe('How many problems to list for a full report (default 8)') },
-  annotations: { readOnlyHint: true, openWorldHint: true },
+  annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
 }, async (a) => guard(async () => {
   const r = await getReport(c, a.report_id);
   const link = withRef(c, `/me/launch/report/${r.id}`);
@@ -56,21 +56,21 @@ server.registerTool('list_reports', {
   title: 'List reports',
   description: 'List this account\'s Freeplay Launch reports and free checks, newest first: game, kind, status, verdicts, rechecks left, id and link.',
   inputSchema: {},
-  annotations: { readOnlyHint: true, openWorldHint: true },
+  annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
 }, async () => guard(async () => formatList(c, (await listReports(c)).reports)));
 
 server.registerTool('credits', {
   title: 'What can I run',
   description: 'What this account can run now: free checks left this month and today (and why not, if not), paid reports waiting for a build, rechecks left per game, Studio and recheck pack credits.',
   inputSchema: {},
-  annotations: { readOnlyHint: true, openWorldHint: true },
+  annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: true },
 }, async () => guard(async () => { const { account, reports } = await listReports(c); return formatCredits(c, account, reports); }));
 
 server.registerTool('sign_in_help', {
   title: 'How to connect',
   description: 'How to get the Freeplay Launch token (FREEPLAY_TOKEN) this server needs, and whether one is set.',
   inputSchema: {},
-  annotations: { readOnlyHint: true, openWorldHint: false },
+  annotations: { readOnlyHint: true, destructiveHint: false, idempotentHint: true, openWorldHint: false },
 }, async () => text((c.token ? 'A token is set (FREEPLAY_TOKEN). If it is refused, make a new one:\n\n' : '') + signInHelp(c)));
 
 await server.connect(new StdioServerTransport());
